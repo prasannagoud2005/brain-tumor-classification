@@ -1,62 +1,61 @@
-# Brain-Tumor-TransferLearning
+# Brain Tumor Classification
 
-### Dataset:
-- The dataset utilized for this study is the **Brain Tumor MRI Dataset** sourced from Kaggle.
-- It consists of a carefully curated collection of brain MRI scans specifically chosen to facilitate research in automated brain tumor detection and classification using the Keras library.
-- The dataset aims to enhance diagnostic accuracy and includes a randomized subset (20% of the original data) categorized into 'yes' (tumor present) and 'no' (healthy) tumor classes for both training and validation purposes.
+Brain MRI image classification project with a Keras notebook and a PyTorch
+ResNet-18 training script.
 
-### Investigated Approaches:
+**Maintainer:** [Prasanna](https://github.com/prasannagoud2005)
 
-1. **VGG16 + FC (VGG16 with Fully Connected Layers)**:
-   - VGG16 is a deep CNN architecture comprising 16 weight layers.
-   - It was pre-trained on the ImageNet dataset.
-   - Additional fully connected layers are incorporated for classification.
+This project builds on the original
+[Brain Tumor Transfer Learning repository](https://github.com/mohammad95labbaf/Brain-Tumor-TransferLearning).
+The original Git history is retained to preserve its authorship records.
 
-2. **VGG + CNN2D (VGG16 with Additional Convolutional Layers)**:
-   - This approach extends VGG16 by introducing more convolutional layers for enhanced feature extraction.
+## Dataset
 
-3. **ResNet50 + FC (ResNet50 with Fully Connected Layers)**:
-   - ResNet50, a deep residual network with 50 layers, addresses the vanishing gradient problem using skip connections.
-   - Fully connected layers are added for classification.
+The images are from the
+[Kaggle brain tumor dataset](https://www.kaggle.com/datasets/preetviradiya/brian-tumor-dataset)
+(listed there as “Brian Tumor Dataset”), which lists its license as GPL-2.0.
+The dataset has four classes:
+`glioma`, `meningioma`, `notumor`, and `pituitary`.
 
-4. **ResNet50 + CNN2D (ResNet50 with Additional Convolutional Layers)**:
-   - Building upon ResNet50, this variant incorporates additional convolutional layers.
+The training script expects the dataset folders in this layout:
 
-5. **ViT (Vision Transformer) + FC (Fully Connected Layers)**:
-   - Originally designed for natural language processing, ViT is a transformer-based architecture.
-   - It has been adapted for image classification by treating images as sequences of patches.
-   - Fully connected layers are employed for classification⁷.
+```text
+archive/
+  Training/
+    glioma/
+    meningioma/
+    notumor/
+    pituitary/
+  Testing/
+    glioma/
+    meningioma/
+    notumor/
+    pituitary/
+```
 
-### Investigation Objectives:
-- Evaluate the effectiveness of transfer learning using pre-trained models (VGG16, ResNet50, and ViT) for brain tumor classification.
-- Compare the performance of different architectures in terms of accuracy, sensitivity, specificity, and other relevant metrics.
-- Gain insights into how transfer learning impacts model convergence, generalization, and robustness.
+## Run the PyTorch training script
 
+Install Python 3 and PyTorch with torchvision, then run from the project
+directory:
 
-## Instructions for Kaggle API
-1. **Download Kaggle API**:
-    - Install the Kaggle API by running `pip install kaggle`.
+```powershell
+python -m pip install torch torchvision
+python .\train_and_test.py
+```
 
-2. **Kaggle API Token**:
-    - Go to your Kaggle account settings and generate an API token.
-    - Save the token as `kaggle.json` in the root directory of this repository.
+The script trains a ResNet-18 model for one pass through the training data,
+evaluates it on the testing data, and saves `brain_tumor_resnet18.pth`.
 
-3. **Download Dataset**:
-    - Use the Kaggle API to download the dataset:
-        ```
-        kaggle datasets download -d  preetviradiya/brian-tumor-dataset
-        ```
+Example output from one run:
 
-4. **Upload Kaggle API Token to Colab/Notebook**:
-    - If using Colab or Jupyter Notebook, upload the `kaggle.json` token to your environment.
-    - Use the following code snippet:
-        ```python
-        from google.colab import files
-        files.upload()
-        ```
+```text
+Device: cpu
+Classes: ['glioma', 'meningioma', 'notumor', 'pituitary']
+Training samples: 5600
+Testing samples: 1600
+Test accuracy: 66.8125%
+Saved model: brain_tumor_resnet18.pth
+```
 
-5. **Unzip Dataset**:
-    - Unzip the downloaded dataset:
-        ```
-        unzip brian-tumor-dataset.zip
-        ```
+Results depend on the training run and hardware. This project is for research
+and educational use, not medical diagnosis.
